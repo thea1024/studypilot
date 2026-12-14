@@ -8,7 +8,7 @@ CACHE = ROOT / ".cache"
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore")
+    model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore", env_ignore_empty=True)
     data_dir: Path = ROOT / "data"
     seed_demo: bool = True
     ocr: bool = True

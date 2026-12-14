@@ -56,3 +56,7 @@ app.include_router(retrieval.router, prefix="/api")
 from app.api import chat
 
 app.include_router(chat.router, prefix="/api")
+
+from app.api import evaluation
+
+app.include_router(evaluation.router, prefix="/api")

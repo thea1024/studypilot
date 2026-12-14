@@ -1,3 +1,4 @@
+import Evaluation from './eval'
 import {useState} from 'react'
 import {Activity,GitCompareArrows,Play,Timer,ChevronRight,FileText,CheckCircle2} from 'lucide-react'
 import {type Cite,api,useGet,Turn,useApp,Status,Empty,samples,format} from './shared'
@@ -10,8 +11,8 @@ type Config=typeof initial
 export default function Lab(){
  const [tab,choose]=useState(0)
  return <div className="content lab"><h1>RAG 实验室</h1>
- <div className="tabs">{['执行链路','检索对比'].map((v,i)=><button key={v} className={tab===i?'on':''} onClick={()=>choose(i)}>{v}</button>)}</div>
- {tab===0?<Explorer/>:<Playground/>}
+ <div className="tabs">{['执行链路','检索对比','评测中心'].map((v,i)=><button key={v} className={tab===i?'on':''} onClick={()=>choose(i)}>{v}</button>)}</div>
+ {tab===0?<Explorer/>:tab===1?<Playground/>:<Evaluation/>}
  </div>
 }
 function Explorer(){

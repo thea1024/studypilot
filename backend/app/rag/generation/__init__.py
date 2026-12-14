@@ -34,7 +34,12 @@ def choose(choices, q, trace, model):
                 s["error"] = "输出不符合编号约束，回退到排名最高的原句"
                 ids = [1]
         s["output"] = list(dict.fromkeys(ids))[:3]
-        return [choices[i - 1] for i in s["output"]]
+        picked = [choices[i - 1] for i in s["output"]]
+        return [
+            x
+            for i, x in enumerate(picked)
+            if not any(i != j and x["quote"] in y["quote"] for j, y in enumerate(picked))
+        ]
 
 
 def derive(citations, q):

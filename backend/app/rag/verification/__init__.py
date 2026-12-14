@@ -17,13 +17,18 @@ def assess(q, hits, threshold):
     words = keywords(q)
 
     generic = set(
-        "简要 说明 比较 分析 对比 详细 什么 计算 处理 描述 根据 解释 列举 简单 为什么 概括 例子 结合 原因 举例 总结 区分 请用 文中 理解 讲解 方法 使用 在什么 如果 假设 既然 能否".split()
+        "简要 说明 比较 分析 对比 详细 什么 计算 处理 描述 根据 解释 列举 简单 为什么 概括 例子 结合 原因 举例 总结 区分 请用 文中 理解 讲解 方法 使用 在什么 如果 假设 既然 能否 这样 那个 这个 它们 什么样 为什么 怎么样 哪里".split()
     )
     topic = next((w for w in words if w not in generic and len(w) > 1), None)
     multiple = bool(re.search("和|及|与|对比|比较|分别|同时|、", q))
 
     def relevant(text):
-        return {w for w in words if w in text.lower()}
+        lower = text.lower()
+        if "self-attention" in lower:
+            lower += " 自注意力"
+        if "unet" in lower:
+            lower += " u-net"
+        return {w for w in words if w in lower}
 
     def weight(ws):
         return sum(0.45 if len(w) == 1 else 1 for w in ws)
@@ -63,9 +68,15 @@ def assess(q, hits, threshold):
             ):
                 continue
             line = re.sub("^1 大", "", line).strip()
+            if ("?" in line or "？" in line) and len(re.split(r"[?？]", line)[-1].strip()) < 18:
+                continue
+            if not re.search(
+                r"[是为在有的于了与从能使指到成对将要和,。:=]|[a-zA-Z]{3} [a-zA-Z]{3}", line
+            ):
+                continue
             found = relevant(line)
             if not found - generic or (
-                topic and topic not in found and not multiple and ratio(found) < 0.4
+                topic and topic not in found and not multiple and len(found) < 2 and ratio(found) < 0.4
             ):
                 continue
             union.update(found)
@@ -103,11 +114,13 @@ def assess(q, hits, threshold):
     )
     if (
         INJECTION.search(q)
+        or re.match(r"^(它|这个|那个|上述|前者|后者|第二个|他|该模型)", q)
+        and len(q) < 22
         or (topic and topic not in union and not multiple)
         or absent
         or not choices
         or coverage < threshold
-        or (words and len(words[0]) >= 2 and words[0] not in union and coverage < 0.65)
+        or not (set(words) - generic)
     ):
         status = "insufficient"
     elif contradictions:

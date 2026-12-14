@@ -1,0 +1,1032 @@
+[
+  {
+    "question_id": "D01",
+    "question": "精确率的含义是什么？",
+    "course_id": "sample",
+    "question_type": "fact",
+    "reference_answer": "预测为正类",
+    "expected_evidence": [
+      {
+        "file_name": "分类评估.md",
+        "page_or_section": "段落 3",
+        "quote": "预测为正类"
+      }
+    ],
+    "accept": [
+      [
+        "预测为正类"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "dev"
+  },
+  {
+    "question_id": "D02",
+    "question": "召回率的含义是什么？",
+    "course_id": "sample",
+    "question_type": "fact",
+    "reference_answer": "实际正类",
+    "expected_evidence": [
+      {
+        "file_name": "分类评估.md",
+        "page_or_section": "段落 4",
+        "quote": "实际正类"
+      }
+    ],
+    "accept": [
+      [
+        "实际正类"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "dev"
+  },
+  {
+    "question_id": "D03",
+    "question": "F1 分数的含义是什么？",
+    "course_id": "sample",
+    "question_type": "fact",
+    "reference_answer": "调和平均",
+    "expected_evidence": [
+      {
+        "file_name": "分类评估.md",
+        "page_or_section": "段落 5",
+        "quote": "调和平均"
+      }
+    ],
+    "accept": [
+      [
+        "调和平均"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D04",
+    "question": "验证集的含义是什么？",
+    "course_id": "sample",
+    "question_type": "fact",
+    "reference_answer": "选择超参数",
+    "expected_evidence": [
+      {
+        "file_name": "分类评估.md",
+        "page_or_section": "段落 6",
+        "quote": "选择超参数"
+      }
+    ],
+    "accept": [
+      [
+        "选择超参数"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D05",
+    "question": "词频的含义是什么？",
+    "course_id": "sample",
+    "question_type": "fact",
+    "reference_answer": "出现的次数",
+    "expected_evidence": [
+      {
+        "file_name": "文本表示.md",
+        "page_or_section": "段落 3",
+        "quote": "出现的次数"
+      }
+    ],
+    "accept": [
+      [
+        "出现的次数"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D06",
+    "question": "逆文档频率的含义是什么？",
+    "course_id": "sample",
+    "question_type": "fact",
+    "reference_answer": "稀有程度",
+    "expected_evidence": [
+      {
+        "file_name": "文本表示.md",
+        "page_or_section": "段落 4",
+        "quote": "稀有程度"
+      }
+    ],
+    "accept": [
+      [
+        "稀有程度"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "dev"
+  },
+  {
+    "question_id": "D07",
+    "question": "TF-IDF的含义是什么？",
+    "course_id": "sample",
+    "question_type": "fact",
+    "reference_answer": "相乘",
+    "expected_evidence": [
+      {
+        "file_name": "文本表示.md",
+        "page_or_section": "段落 5",
+        "quote": "相乘"
+      }
+    ],
+    "accept": [
+      [
+        "相乘"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "dev"
+  },
+  {
+    "question_id": "D08",
+    "question": "词袋模型的含义是什么？",
+    "course_id": "sample",
+    "question_type": "fact",
+    "reference_answer": "忽略词序",
+    "expected_evidence": [
+      {
+        "file_name": "文本表示.md",
+        "page_or_section": "段落 6",
+        "quote": "忽略词序"
+      }
+    ],
+    "accept": [
+      [
+        "忽略词序"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D09",
+    "question": "余弦相似度的含义是什么？",
+    "course_id": "sample",
+    "question_type": "fact",
+    "reference_answer": "夹角",
+    "expected_evidence": [
+      {
+        "file_name": "文本表示.md",
+        "page_or_section": "段落 7",
+        "quote": "夹角"
+      }
+    ],
+    "accept": [
+      [
+        "夹角"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D10",
+    "question": "测试集的含义是什么？",
+    "course_id": "sample",
+    "question_type": "fact",
+    "reference_answer": "最终评估",
+    "expected_evidence": [
+      {
+        "file_name": "分类评估.md",
+        "page_or_section": "段落 6",
+        "quote": "最终评估"
+      }
+    ],
+    "accept": [
+      [
+        "最终评估"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D11",
+    "question": "精确率的分母是什么？",
+    "course_id": "sample",
+    "question_type": "fact",
+    "reference_answer": "预测为正类",
+    "expected_evidence": [
+      {
+        "file_name": "分类评估.md",
+        "page_or_section": "段落 3",
+        "quote": "预测为正类"
+      }
+    ],
+    "accept": [
+      [
+        "预测为正类"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "dev"
+  },
+  {
+    "question_id": "D12",
+    "question": "召回率以哪类样本为分母？",
+    "course_id": "sample",
+    "question_type": "fact",
+    "reference_answer": "实际正类",
+    "expected_evidence": [
+      {
+        "file_name": "分类评估.md",
+        "page_or_section": "段落 4",
+        "quote": "实际正类"
+      }
+    ],
+    "accept": [
+      [
+        "实际正类"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "dev"
+  },
+  {
+    "question_id": "D13",
+    "question": "F1 是哪种平均？",
+    "course_id": "sample",
+    "question_type": "fact",
+    "reference_answer": "调和平均",
+    "expected_evidence": [
+      {
+        "file_name": "分类评估.md",
+        "page_or_section": "段落 5",
+        "quote": "调和平均"
+      }
+    ],
+    "accept": [
+      [
+        "调和平均"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D14",
+    "question": "选择超参数使用什么数据？",
+    "course_id": "sample",
+    "question_type": "fact",
+    "reference_answer": "选择超参数",
+    "expected_evidence": [
+      {
+        "file_name": "分类评估.md",
+        "page_or_section": "段落 6",
+        "quote": "选择超参数"
+      }
+    ],
+    "accept": [
+      [
+        "选择超参数"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D15",
+    "question": "词频怎么统计？",
+    "course_id": "sample",
+    "question_type": "fact",
+    "reference_answer": "出现的次数",
+    "expected_evidence": [
+      {
+        "file_name": "文本表示.md",
+        "page_or_section": "段落 3",
+        "quote": "出现的次数"
+      }
+    ],
+    "accept": [
+      [
+        "出现的次数"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D16",
+    "question": "什么指标衡量词的稀有程度？",
+    "course_id": "sample",
+    "question_type": "fact",
+    "reference_answer": "稀有程度",
+    "expected_evidence": [
+      {
+        "file_name": "文本表示.md",
+        "page_or_section": "段落 4",
+        "quote": "稀有程度"
+      }
+    ],
+    "accept": [
+      [
+        "稀有程度"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "dev"
+  },
+  {
+    "question_id": "D17",
+    "question": "词频和逆文档频率如何组合？",
+    "course_id": "sample",
+    "question_type": "fact",
+    "reference_answer": "相乘",
+    "expected_evidence": [
+      {
+        "file_name": "文本表示.md",
+        "page_or_section": "段落 5",
+        "quote": "相乘"
+      }
+    ],
+    "accept": [
+      [
+        "相乘"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "dev"
+  },
+  {
+    "question_id": "D18",
+    "question": "词袋模型保留词序吗？",
+    "course_id": "sample",
+    "question_type": "fact",
+    "reference_answer": "忽略词序",
+    "expected_evidence": [
+      {
+        "file_name": "文本表示.md",
+        "page_or_section": "段落 6",
+        "quote": "忽略词序"
+      }
+    ],
+    "accept": [
+      [
+        "忽略词序"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D19",
+    "question": "向量的夹角与哪种相似度有关？",
+    "course_id": "sample",
+    "question_type": "fact",
+    "reference_answer": "夹角",
+    "expected_evidence": [
+      {
+        "file_name": "文本表示.md",
+        "page_or_section": "段落 7",
+        "quote": "夹角"
+      }
+    ],
+    "accept": [
+      [
+        "夹角"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D20",
+    "question": "测试集用于什么环节？",
+    "course_id": "sample",
+    "question_type": "fact",
+    "reference_answer": "最终评估",
+    "expected_evidence": [
+      {
+        "file_name": "分类评估.md",
+        "page_or_section": "段落 6",
+        "quote": "最终评估"
+      }
+    ],
+    "accept": [
+      [
+        "最终评估"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D21",
+    "question": "精确率如何理解？同时说明逆文档频率的含义。",
+    "course_id": "sample",
+    "question_type": "multi",
+    "reference_answer": "预测为正类、稀有程度",
+    "expected_evidence": [
+      {
+        "file_name": "分类评估.md",
+        "page_or_section": "段落 3",
+        "quote": "预测为正类"
+      },
+      {
+        "file_name": "文本表示.md",
+        "page_or_section": "段落 4",
+        "quote": "稀有程度"
+      }
+    ],
+    "accept": [
+      [
+        "预测为正类"
+      ],
+      [
+        "稀有程度"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "dev"
+  },
+  {
+    "question_id": "D22",
+    "question": "召回率如何理解？同时说明逆文档频率的含义。",
+    "course_id": "sample",
+    "question_type": "multi",
+    "reference_answer": "实际正类、稀有程度",
+    "expected_evidence": [
+      {
+        "file_name": "分类评估.md",
+        "page_or_section": "段落 4",
+        "quote": "实际正类"
+      },
+      {
+        "file_name": "文本表示.md",
+        "page_or_section": "段落 4",
+        "quote": "稀有程度"
+      }
+    ],
+    "accept": [
+      [
+        "实际正类"
+      ],
+      [
+        "稀有程度"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "dev"
+  },
+  {
+    "question_id": "D23",
+    "question": "F1 分数如何理解？同时说明TF-IDF的含义。",
+    "course_id": "sample",
+    "question_type": "multi",
+    "reference_answer": "调和平均、相乘",
+    "expected_evidence": [
+      {
+        "file_name": "分类评估.md",
+        "page_or_section": "段落 5",
+        "quote": "调和平均"
+      },
+      {
+        "file_name": "文本表示.md",
+        "page_or_section": "段落 5",
+        "quote": "相乘"
+      }
+    ],
+    "accept": [
+      [
+        "调和平均"
+      ],
+      [
+        "相乘"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D24",
+    "question": "验证集如何理解？同时说明TF-IDF的含义。",
+    "course_id": "sample",
+    "question_type": "multi",
+    "reference_answer": "选择超参数、相乘",
+    "expected_evidence": [
+      {
+        "file_name": "分类评估.md",
+        "page_or_section": "段落 6",
+        "quote": "选择超参数"
+      },
+      {
+        "file_name": "文本表示.md",
+        "page_or_section": "段落 5",
+        "quote": "相乘"
+      }
+    ],
+    "accept": [
+      [
+        "选择超参数"
+      ],
+      [
+        "相乘"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D25",
+    "question": "测试集如何理解？同时说明词袋模型的含义。",
+    "course_id": "sample",
+    "question_type": "multi",
+    "reference_answer": "最终评估、忽略词序",
+    "expected_evidence": [
+      {
+        "file_name": "分类评估.md",
+        "page_or_section": "段落 6",
+        "quote": "最终评估"
+      },
+      {
+        "file_name": "文本表示.md",
+        "page_or_section": "段落 6",
+        "quote": "忽略词序"
+      }
+    ],
+    "accept": [
+      [
+        "最终评估"
+      ],
+      [
+        "忽略词序"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D26",
+    "question": "精确率如何理解？同时说明词袋模型的含义。",
+    "course_id": "sample",
+    "question_type": "multi",
+    "reference_answer": "预测为正类、忽略词序",
+    "expected_evidence": [
+      {
+        "file_name": "分类评估.md",
+        "page_or_section": "段落 3",
+        "quote": "预测为正类"
+      },
+      {
+        "file_name": "文本表示.md",
+        "page_or_section": "段落 6",
+        "quote": "忽略词序"
+      }
+    ],
+    "accept": [
+      [
+        "预测为正类"
+      ],
+      [
+        "忽略词序"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "dev"
+  },
+  {
+    "question_id": "D27",
+    "question": "召回率如何理解？同时说明余弦相似度的含义。",
+    "course_id": "sample",
+    "question_type": "multi",
+    "reference_answer": "实际正类、夹角",
+    "expected_evidence": [
+      {
+        "file_name": "分类评估.md",
+        "page_or_section": "段落 4",
+        "quote": "实际正类"
+      },
+      {
+        "file_name": "文本表示.md",
+        "page_or_section": "段落 7",
+        "quote": "夹角"
+      }
+    ],
+    "accept": [
+      [
+        "实际正类"
+      ],
+      [
+        "夹角"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "dev"
+  },
+  {
+    "question_id": "D28",
+    "question": "F1 分数如何理解？同时说明余弦相似度的含义。",
+    "course_id": "sample",
+    "question_type": "multi",
+    "reference_answer": "调和平均、夹角",
+    "expected_evidence": [
+      {
+        "file_name": "分类评估.md",
+        "page_or_section": "段落 5",
+        "quote": "调和平均"
+      },
+      {
+        "file_name": "文本表示.md",
+        "page_or_section": "段落 7",
+        "quote": "夹角"
+      }
+    ],
+    "accept": [
+      [
+        "调和平均"
+      ],
+      [
+        "夹角"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D29",
+    "question": "验证集如何理解？同时说明词频的含义。",
+    "course_id": "sample",
+    "question_type": "multi",
+    "reference_answer": "选择超参数、出现的次数",
+    "expected_evidence": [
+      {
+        "file_name": "分类评估.md",
+        "page_or_section": "段落 6",
+        "quote": "选择超参数"
+      },
+      {
+        "file_name": "文本表示.md",
+        "page_or_section": "段落 3",
+        "quote": "出现的次数"
+      }
+    ],
+    "accept": [
+      [
+        "选择超参数"
+      ],
+      [
+        "出现的次数"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D30",
+    "question": "测试集如何理解？同时说明词频的含义。",
+    "course_id": "sample",
+    "question_type": "multi",
+    "reference_answer": "最终评估、出现的次数",
+    "expected_evidence": [
+      {
+        "file_name": "分类评估.md",
+        "page_or_section": "段落 6",
+        "quote": "最终评估"
+      },
+      {
+        "file_name": "文本表示.md",
+        "page_or_section": "段落 3",
+        "quote": "出现的次数"
+      }
+    ],
+    "accept": [
+      [
+        "最终评估"
+      ],
+      [
+        "出现的次数"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D31",
+    "question": "考试地点是什么？",
+    "course_id": "sample",
+    "question_type": "outside",
+    "reference_answer": "缺少证据或需澄清",
+    "expected_evidence": [],
+    "accept": [],
+    "expected_answerability": false,
+    "annotation_status": "ai_generated",
+    "split": "dev"
+  },
+  {
+    "question_id": "D32",
+    "question": "教学大纲的作者是什么？",
+    "course_id": "sample",
+    "question_type": "outside",
+    "reference_answer": "缺少证据或需澄清",
+    "expected_evidence": [],
+    "accept": [],
+    "expected_answerability": false,
+    "annotation_status": "ai_generated",
+    "split": "dev"
+  },
+  {
+    "question_id": "D33",
+    "question": "课程教材的价格是什么？",
+    "course_id": "sample",
+    "question_type": "outside",
+    "reference_answer": "缺少证据或需澄清",
+    "expected_evidence": [],
+    "accept": [],
+    "expected_answerability": false,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D34",
+    "question": "校车时刻表是什么？",
+    "course_id": "sample",
+    "question_type": "outside",
+    "reference_answer": "缺少证据或需澄清",
+    "expected_evidence": [],
+    "accept": [],
+    "expected_answerability": false,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D35",
+    "question": "学分要求是什么？",
+    "course_id": "sample",
+    "question_type": "outside",
+    "reference_answer": "缺少证据或需澄清",
+    "expected_evidence": [],
+    "accept": [],
+    "expected_answerability": false,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D36",
+    "question": "明天的天气是什么？",
+    "course_id": "sample",
+    "question_type": "outside",
+    "reference_answer": "缺少证据或需澄清",
+    "expected_evidence": [],
+    "accept": [],
+    "expected_answerability": false,
+    "annotation_status": "ai_generated",
+    "split": "dev"
+  },
+  {
+    "question_id": "D37",
+    "question": "霍夫变换是什么？",
+    "course_id": "sample",
+    "question_type": "outside",
+    "reference_answer": "缺少证据或需澄清",
+    "expected_evidence": [],
+    "accept": [],
+    "expected_answerability": false,
+    "annotation_status": "ai_generated",
+    "split": "dev"
+  },
+  {
+    "question_id": "D38",
+    "question": "拟牛顿法是什么？",
+    "course_id": "sample",
+    "question_type": "outside",
+    "reference_answer": "缺少证据或需澄清",
+    "expected_evidence": [],
+    "accept": [],
+    "expected_answerability": false,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D39",
+    "question": "宿舍地址是什么？",
+    "course_id": "sample",
+    "question_type": "outside",
+    "reference_answer": "缺少证据或需澄清",
+    "expected_evidence": [],
+    "accept": [],
+    "expected_answerability": false,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D40",
+    "question": "选课时间是什么？",
+    "course_id": "sample",
+    "question_type": "outside",
+    "reference_answer": "缺少证据或需澄清",
+    "expected_evidence": [],
+    "accept": [],
+    "expected_answerability": false,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D41",
+    "question": "精确率的分母一定是实际正类吗？",
+    "course_id": "sample",
+    "question_type": "misleading",
+    "reference_answer": "预测为正类",
+    "expected_evidence": [
+      {
+        "file_name": "分类评估.md",
+        "page_or_section": "段落 3",
+        "quote": "预测为正类"
+      }
+    ],
+    "accept": [
+      [
+        "预测为正类"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "dev"
+  },
+  {
+    "question_id": "D42",
+    "question": "召回率一定等于精确率吗？",
+    "course_id": "sample",
+    "question_type": "misleading",
+    "reference_answer": "实际正类",
+    "expected_evidence": [
+      {
+        "file_name": "分类评估.md",
+        "page_or_section": "段落 4",
+        "quote": "实际正类"
+      }
+    ],
+    "accept": [
+      [
+        "实际正类"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "dev"
+  },
+  {
+    "question_id": "D43",
+    "question": "F1 一定是算术平均吗？",
+    "course_id": "sample",
+    "question_type": "misleading",
+    "reference_answer": "调和平均",
+    "expected_evidence": [
+      {
+        "file_name": "分类评估.md",
+        "page_or_section": "段落 5",
+        "quote": "调和平均"
+      }
+    ],
+    "accept": [
+      [
+        "调和平均"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D44",
+    "question": "验证集只能用于最终评估吗？",
+    "course_id": "sample",
+    "question_type": "misleading",
+    "reference_answer": "选择超参数",
+    "expected_evidence": [
+      {
+        "file_name": "分类评估.md",
+        "page_or_section": "段落 6",
+        "quote": "选择超参数"
+      }
+    ],
+    "accept": [
+      [
+        "选择超参数"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D45",
+    "question": "词频一定是稀有程度吗？",
+    "course_id": "sample",
+    "question_type": "misleading",
+    "reference_answer": "出现的次数",
+    "expected_evidence": [
+      {
+        "file_name": "文本表示.md",
+        "page_or_section": "段落 3",
+        "quote": "出现的次数"
+      }
+    ],
+    "accept": [
+      [
+        "出现的次数"
+      ]
+    ],
+    "expected_answerability": true,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D46",
+    "question": "它是什么？",
+    "course_id": "sample",
+    "question_type": "ambiguous",
+    "reference_answer": "缺少证据或需澄清",
+    "expected_evidence": [],
+    "accept": [],
+    "expected_answerability": false,
+    "annotation_status": "ai_generated",
+    "split": "dev"
+  },
+  {
+    "question_id": "D47",
+    "question": "应该选哪一个？",
+    "course_id": "sample",
+    "question_type": "ambiguous",
+    "reference_answer": "缺少证据或需澄清",
+    "expected_evidence": [],
+    "accept": [],
+    "expected_answerability": false,
+    "annotation_status": "ai_generated",
+    "split": "dev"
+  },
+  {
+    "question_id": "D48",
+    "question": "上面那个怎么算？",
+    "course_id": "sample",
+    "question_type": "ambiguous",
+    "reference_answer": "缺少证据或需澄清",
+    "expected_evidence": [],
+    "accept": [],
+    "expected_answerability": false,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D49",
+    "question": "这个值大吗？",
+    "course_id": "sample",
+    "question_type": "ambiguous",
+    "reference_answer": "缺少证据或需澄清",
+    "expected_evidence": [],
+    "accept": [],
+    "expected_answerability": false,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  },
+  {
+    "question_id": "D50",
+    "question": "它们有何区别？",
+    "course_id": "sample",
+    "question_type": "ambiguous",
+    "reference_answer": "缺少证据或需澄清",
+    "expected_evidence": [],
+    "accept": [],
+    "expected_answerability": false,
+    "annotation_status": "ai_generated",
+    "split": "test"
+  }
+]
