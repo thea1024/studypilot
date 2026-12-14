@@ -97,7 +97,7 @@ def finish(cid, q, hits, ev, mode, trace, model):
             status = "partial"
     if not cites and status != "conflicting":
         status = "insufficient"
-    refusal = {
+    refusal = ev.get("clarification") or {
         "insufficient": "现有课程资料没有提供足够证据。可以换个关键词，或补充相关讲义。",
         "conflicting": "资料对同一事实给出了不同说法，请核对原文后再下结论。",
     }.get(status)
@@ -115,7 +115,11 @@ def finish(cid, q, hits, ev, mode, trace, model):
         q,
         dict(prompt="expand.txt"),
         model,
-        mode != "expand" or not model or bool(failed) or bool(INJECTION.search(q)),
+        mode != "expand"
+        or not model
+        or bool(failed)
+        or bool(INJECTION.search(q))
+        or bool(ev.get("clarification")),
     ) as s:
         if s["status"] != "skipped":
             try:

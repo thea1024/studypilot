@@ -11,11 +11,63 @@ INJECTION = re.compile(
 PROP = re.compile(
     r"([\u4e00-\u9fffA-Za-z]{2,18})(?:是|为|等于|定在|[:=])\s*(\d+(?:\.\d+)?(?:年|月|日|分钟|小时|%|分|个|天|次|层|周|点)?)"
 )
+QUESTION_WORDS = frozenset(
+    "a an the what which when why who whose where how of to at for in before after "
+    "does do did is are be was were will would can should may as or and by this that "
+    "it its about from on according give describe explain find finding".split()
+)
+
+
+def comparison_needs_context(question):
+    # Unspecified superlatives often return a real but arbitrary lecture example.
+    return bool(
+        re.fullmatch(
+            r"(?:请问|你觉得|到底|那么)?(?:哪[个种一项类]+|什么|谁)"
+            r"(?:算法|模型|方法|方案|策略|选择|方式|技术|工具|办法)?(?:是|要|才是|比较)?"
+            r"(?:最|更|比较)?(?:好|优|佳|适合|合适|强|靠谱|有效|准确|快|高效|厉害)(?:的|呢|一些)?[?。!.]*",
+            re.sub(r"\s+", "", question),
+        )
+    )
+
+
+def excerpts(text, explain):
+    """Keep source offsets intact when a PDF line break interrupts a sentence."""
+    parts = list(re.finditer(r"[^。！？!?\n]+[。！？!?]*", text))
+    for j, part in enumerate(parts):
+        first = part.group().strip()
+        if not first:
+            continue
+        end = j
+        english = len(re.findall(r"[a-zA-Z]{2,}", first)) >= 2 and not re.search(
+            r"[\u3400-\u9fff]", first
+        )
+        if english:
+            while end + 1 < len(parts) and end - j < 4:
+                current = parts[end]
+                following = parts[end + 1]
+                gap = text[current.end() : following.start()]
+                if "\n\n" in gap or re.search(r"[.!?。]\s*$", current.group()):
+                    break
+                if following.end() - part.start() > 560:
+                    break
+                end += 1
+        elif j + 1 < len(parts):
+            if len(first) < 28 or first.endswith(("?", ":", "？", ")", ",")):
+                end += 1
+            elif explain and first.endswith("。") and len(parts[j + 1].group()) < 100:
+                # A slide may give the reason immediately after a short observation.
+                if parts[j + 1].group().strip().endswith("。"):
+                    end += 1
+        yield first, text[part.start() : parts[end].end()].strip()
 
 
 def assess(q, hits, threshold):
     q = clean(q)
     words = keywords(q)
+    if len(re.findall(r"[a-zA-Z]{2,}", q)) >= 3:
+        words = [w for w in words if w not in QUESTION_WORDS]
+    clarify = comparison_needs_context(q)
+    explain = bool(re.search(r"为什么|为何|原因|\bwhy\b", q, re.I))
 
     generic = set(
         "简要 说明 比较 分析 对比 详细 什么 计算 处理 描述 根据 解释 列举 简单 为什么 概括 例子 结合 原因 举例 总结 区分 请用 文中 理解 讲解 方法 使用 在什么 如果 假设 既然 能否 这样 那个 这个 它们 什么样 为什么 怎么样 哪里".split()
@@ -54,18 +106,15 @@ def assess(q, hits, threshold):
         for key, value in PROP.findall(text):
             if relevant(key):
                 properties.setdefault(key, set()).add(value)
-        parts = list(re.finditer(r"[^。！？!?\n]+[。！？!?]*", text))
-        for j, part in enumerate(parts):
-            line = part.group().strip()
-            if not line or not relevant(line):
+        for first, line in excerpts(text, explain):
+            if not relevant(first):
                 continue
-            if (len(line) < 28 or line.endswith(("?", ":", "？", ")", ","))) and j + 1 < len(parts):
-                line = text[part.start() : parts[j + 1].end()].strip()
             if (
                 len(line) < 7
                 or len(line) > 900
                 or re.match("https?://", line)
                 or line.endswith(("?", "？"))
+                or re.fullmatch(r"(.{3,25})\1(?:\s+[A-Za-z]{1,12})?", line)
             ):
                 continue
             line = re.sub("^1 大", "", line).strip()
@@ -114,7 +163,8 @@ def assess(q, hits, threshold):
         )
     )
     if (
-        INJECTION.search(q)
+        clarify
+        or INJECTION.search(q)
         or re.match(r"^(它|这个|那个|上述|前者|后者|第二个|他|该模型)", q)
         and len(q) < 22
         or (topic and topic not in union and not multiple)
@@ -132,6 +182,9 @@ def assess(q, hits, threshold):
         status = "sufficient"
     return dict(
         status=status,
+        clarification="请补充要比较的对象和判断标准，例如更关注计算速度还是结果精度。"
+        if clarify
+        else None,
         coverage=round(coverage, 3),
         missing=missing,
         conflicts=contradictions,

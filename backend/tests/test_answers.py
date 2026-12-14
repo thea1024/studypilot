@@ -178,3 +178,28 @@ def test_compound_answer_and_explicit_gap(client, library):
     assert len({c["document_id"] for c in full["citations"]}) == 2
     partial = ask(client, cid, "火车的主要动力来自哪里，木星的卫星有几颗？")["result"]
     assert partial["evidence_status"] == "partial" and "木星" in partial["unanswered_parts"][0]
+
+
+def test_unspecified_comparison_requests_criteria(client, library):
+    cid = library(content="矿物分类算法采用距离度量来分析样本。好方法需要更多数据。")
+    for query in ["请问哪种方法最有效？", "哪个更好？", "哪种算法最好？"]:
+        a = ask(client, cid, query)["result"]
+        assert a["evidence_status"] == "insufficient"
+        assert "判断标准" in a["refusal_reason"] and not a["citations"]
+    answer = ask(client, cid, "矿物分类算法采用什么度量？")["result"]
+    assert answer["claims"]
+
+
+def test_english_pdf_wrapping_preserves_exact_offsets(client, library):
+    text = "A convex hull is the smallest convex set\ncontaining all input points."
+    cid = library(content=text)
+    a = ask(client, cid, "What is the convex hull of a set of points?")["result"]
+    assert a["citations"] and a["citations"][0]["quote"] == text
+    assert ask(client, cid, "What is the population of a city?")["result"]["refusal_reason"]
+
+
+def test_causal_excerpt_includes_short_followup(client, library):
+    text = "实验室样品在高温高湿环境中出现了非常明显的褪色和变质问题。原因是储存条件发生变化。"
+    cid = library(content=text)
+    a = ask(client, cid, "实验室样品为什么发生褪色？")["result"]
+    assert any(c["quote"] == text for c in a["citations"])

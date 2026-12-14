@@ -64,7 +64,7 @@ def resolve(p):
         dataset_sha256=hashlib.sha256(json.dumps(cases, sort_keys=True).encode()).hexdigest(),
         prompt=(ROOT / "prompts/grounded.txt").read_text(),
         scorer="rules-v1",
-        pipeline_version="1.2",
+        pipeline_version="1.3",
         max_completion_tokens={"A": 200, "B": 200, "C": 72},
         pipeline_sha256=hashlib.sha256(
             b"".join(f.read_bytes() for f in sorted((ROOT / "backend/app/rag").rglob("*.py")))

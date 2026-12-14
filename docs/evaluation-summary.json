@@ -1762,5 +1762,1215 @@
         }
       }
     }
+  },
+  {
+    "run": "5e27beb9",
+    "version": "1.2",
+    "split": "dev",
+    "kind": "ablation",
+    "cases": 20,
+    "encoder": "bge-small-zh-v1.5@75c43b0/cls-mean-v1",
+    "model": "Qwen2.5-1.5B-Instruct-4bit",
+    "retrieval": {
+      "size": 512,
+      "overlap": 64,
+      "strategy": "hybrid",
+      "top_k": 5,
+      "candidates": 20,
+      "threshold": 0.35,
+      "rerank": false
+    },
+    "requests": 0,
+    "data_hash": "f305f2e7b2a6f4767ac7dde0fdf9f23083407d65f6406a7508c483c4f63d90c9",
+    "code_hash": "8e38b19dc6e8799dab52f2f378496cf864807c00f917a59dffdf5c639f25178b",
+    "arms": {
+      "Dense": {
+        "metrics": {
+          "recall": 0.75,
+          "mrr": 0.57381,
+          "accuracy": null,
+          "faithfulness": null,
+          "validity": null,
+          "support": null,
+          "unsupported_rate": null,
+          "correct_refusal": null,
+          "wrong_refusal": null,
+          "coverage": null,
+          "p50_ms": 5.07,
+          "p95_ms": 6.96,
+          "tokens": null,
+          "cost_usd": null,
+          "human_accuracy": null,
+          "n": 20
+        },
+        "groups": {
+          "fact": {
+            "n": 8,
+            "passed": 0
+          },
+          "multi": {
+            "n": 4,
+            "passed": 0
+          },
+          "outside": {
+            "n": 4,
+            "passed": 0
+          },
+          "misleading": {
+            "n": 2,
+            "passed": 0
+          },
+          "ambiguous": {
+            "n": 2,
+            "passed": 0
+          }
+        },
+        "denominators": {
+          "recall": 14,
+          "mrr": 14,
+          "accuracy": 0,
+          "faithfulness": 0,
+          "validity": 0,
+          "support": 0,
+          "unsupported_rate": 0,
+          "correct_refusal": 0,
+          "wrong_refusal": 0,
+          "coverage": 0,
+          "tokens": 0,
+          "cost_usd": 0,
+          "human_accuracy": 0
+        }
+      },
+      "Hybrid": {
+        "metrics": {
+          "recall": 0.857143,
+          "mrr": 0.684524,
+          "accuracy": null,
+          "faithfulness": null,
+          "validity": null,
+          "support": null,
+          "unsupported_rate": null,
+          "correct_refusal": null,
+          "wrong_refusal": null,
+          "coverage": null,
+          "p50_ms": 7.29,
+          "p95_ms": 8.5,
+          "tokens": null,
+          "cost_usd": null,
+          "human_accuracy": null,
+          "n": 20
+        },
+        "groups": {
+          "fact": {
+            "n": 8,
+            "passed": 0
+          },
+          "multi": {
+            "n": 4,
+            "passed": 0
+          },
+          "outside": {
+            "n": 4,
+            "passed": 0
+          },
+          "misleading": {
+            "n": 2,
+            "passed": 0
+          },
+          "ambiguous": {
+            "n": 2,
+            "passed": 0
+          }
+        },
+        "denominators": {
+          "recall": 14,
+          "mrr": 14,
+          "accuracy": 0,
+          "faithfulness": 0,
+          "validity": 0,
+          "support": 0,
+          "unsupported_rate": 0,
+          "correct_refusal": 0,
+          "wrong_refusal": 0,
+          "coverage": 0,
+          "tokens": 0,
+          "cost_usd": 0,
+          "human_accuracy": 0
+        }
+      }
+    }
+  },
+  {
+    "run": "9186c837",
+    "version": "1.2",
+    "split": "test",
+    "kind": "ablation",
+    "cases": 30,
+    "encoder": "bge-small-zh-v1.5@75c43b0/cls-mean-v1",
+    "model": "Qwen2.5-1.5B-Instruct-4bit",
+    "retrieval": {
+      "size": 512,
+      "overlap": 64,
+      "strategy": "hybrid",
+      "top_k": 5,
+      "candidates": 20,
+      "threshold": 0.35,
+      "rerank": false
+    },
+    "requests": 0,
+    "data_hash": "60eff1c827611a70b33436c621e930ec3b87342527410f869da9a9d3008afdee",
+    "code_hash": "8e38b19dc6e8799dab52f2f378496cf864807c00f917a59dffdf5c639f25178b",
+    "arms": {
+      "Dense": {
+        "metrics": {
+          "recall": 0.595238,
+          "mrr": 0.595238,
+          "accuracy": null,
+          "faithfulness": null,
+          "validity": null,
+          "support": null,
+          "unsupported_rate": null,
+          "correct_refusal": null,
+          "wrong_refusal": null,
+          "coverage": null,
+          "p50_ms": 4.82,
+          "p95_ms": 6.07,
+          "tokens": null,
+          "cost_usd": null,
+          "human_accuracy": null,
+          "n": 30
+        },
+        "groups": {
+          "fact": {
+            "n": 12,
+            "passed": 0
+          },
+          "multi": {
+            "n": 6,
+            "passed": 0
+          },
+          "outside": {
+            "n": 6,
+            "passed": 0
+          },
+          "misleading": {
+            "n": 3,
+            "passed": 0
+          },
+          "ambiguous": {
+            "n": 3,
+            "passed": 0
+          }
+        },
+        "denominators": {
+          "recall": 21,
+          "mrr": 21,
+          "accuracy": 0,
+          "faithfulness": 0,
+          "validity": 0,
+          "support": 0,
+          "unsupported_rate": 0,
+          "correct_refusal": 0,
+          "wrong_refusal": 0,
+          "coverage": 0,
+          "tokens": 0,
+          "cost_usd": 0,
+          "human_accuracy": 0
+        }
+      },
+      "Hybrid": {
+        "metrics": {
+          "recall": 0.738095,
+          "mrr": 0.678571,
+          "accuracy": null,
+          "faithfulness": null,
+          "validity": null,
+          "support": null,
+          "unsupported_rate": null,
+          "correct_refusal": null,
+          "wrong_refusal": null,
+          "coverage": null,
+          "p50_ms": 7.15,
+          "p95_ms": 7.95,
+          "tokens": null,
+          "cost_usd": null,
+          "human_accuracy": null,
+          "n": 30
+        },
+        "groups": {
+          "fact": {
+            "n": 12,
+            "passed": 0
+          },
+          "multi": {
+            "n": 6,
+            "passed": 0
+          },
+          "outside": {
+            "n": 6,
+            "passed": 0
+          },
+          "misleading": {
+            "n": 3,
+            "passed": 0
+          },
+          "ambiguous": {
+            "n": 3,
+            "passed": 0
+          }
+        },
+        "denominators": {
+          "recall": 21,
+          "mrr": 21,
+          "accuracy": 0,
+          "faithfulness": 0,
+          "validity": 0,
+          "support": 0,
+          "unsupported_rate": 0,
+          "correct_refusal": 0,
+          "wrong_refusal": 0,
+          "coverage": 0,
+          "tokens": 0,
+          "cost_usd": 0,
+          "human_accuracy": 0
+        }
+      }
+    }
+  },
+  {
+    "run": "cfac77d7",
+    "version": "1.2",
+    "split": "dev",
+    "kind": "compare",
+    "cases": 20,
+    "encoder": "bge-small-zh-v1.5@75c43b0/cls-mean-v1",
+    "model": "Qwen2.5-1.5B-Instruct-4bit",
+    "retrieval": {
+      "size": 512,
+      "overlap": 64,
+      "strategy": "hybrid",
+      "top_k": 5,
+      "candidates": 20,
+      "threshold": 0.35,
+      "rerank": false
+    },
+    "requests": 53,
+    "data_hash": "f305f2e7b2a6f4767ac7dde0fdf9f23083407d65f6406a7508c483c4f63d90c9",
+    "code_hash": "8e38b19dc6e8799dab52f2f378496cf864807c00f917a59dffdf5c639f25178b",
+    "arms": {
+      "A": {
+        "metrics": {
+          "recall": null,
+          "mrr": null,
+          "accuracy": 0.25,
+          "faithfulness": null,
+          "validity": null,
+          "support": null,
+          "unsupported_rate": 0.3,
+          "correct_refusal": 0.5,
+          "wrong_refusal": 0.5,
+          "coverage": 0.5,
+          "p50_ms": 331.7,
+          "p95_ms": 872.21,
+          "tokens": 93.45,
+          "cost_usd": null,
+          "human_accuracy": null,
+          "n": 20
+        },
+        "groups": {
+          "fact": {
+            "n": 8,
+            "passed": 2
+          },
+          "multi": {
+            "n": 4,
+            "passed": 0
+          },
+          "outside": {
+            "n": 4,
+            "passed": 1
+          },
+          "misleading": {
+            "n": 2,
+            "passed": 0
+          },
+          "ambiguous": {
+            "n": 2,
+            "passed": 2
+          }
+        },
+        "denominators": {
+          "recall": 0,
+          "mrr": 0,
+          "accuracy": 20,
+          "faithfulness": 0,
+          "validity": 0,
+          "support": 0,
+          "unsupported_rate": 10,
+          "correct_refusal": 6,
+          "wrong_refusal": 14,
+          "coverage": 20,
+          "tokens": 20,
+          "cost_usd": 0,
+          "human_accuracy": 0
+        }
+      },
+      "B": {
+        "metrics": {
+          "recall": 0.75,
+          "mrr": 0.57381,
+          "accuracy": 0.4,
+          "faithfulness": 0.038462,
+          "validity": 1,
+          "support": 0,
+          "unsupported_rate": 1,
+          "correct_refusal": 0.5,
+          "wrong_refusal": 0.285714,
+          "coverage": 0.65,
+          "p50_ms": 891.93,
+          "p95_ms": 2645.78,
+          "tokens": 602.2,
+          "cost_usd": null,
+          "human_accuracy": null,
+          "n": 20
+        },
+        "groups": {
+          "fact": {
+            "n": 8,
+            "passed": 5
+          },
+          "multi": {
+            "n": 4,
+            "passed": 0
+          },
+          "outside": {
+            "n": 4,
+            "passed": 2
+          },
+          "misleading": {
+            "n": 2,
+            "passed": 0
+          },
+          "ambiguous": {
+            "n": 2,
+            "passed": 1
+          }
+        },
+        "denominators": {
+          "recall": 14,
+          "mrr": 14,
+          "accuracy": 20,
+          "faithfulness": 13,
+          "validity": 1,
+          "support": 1,
+          "unsupported_rate": 13,
+          "correct_refusal": 6,
+          "wrong_refusal": 14,
+          "coverage": 20,
+          "tokens": 20,
+          "cost_usd": 0,
+          "human_accuracy": 0
+        }
+      },
+      "C": {
+        "metrics": {
+          "recall": 0.928571,
+          "mrr": 0.761905,
+          "accuracy": 0.7,
+          "faithfulness": 1,
+          "validity": 1,
+          "support": 1,
+          "unsupported_rate": 0,
+          "correct_refusal": 1,
+          "wrong_refusal": 0.214286,
+          "coverage": 0.55,
+          "p50_ms": 366.89,
+          "p95_ms": 1100.87,
+          "tokens": 453.363636,
+          "cost_usd": null,
+          "human_accuracy": null,
+          "n": 20
+        },
+        "groups": {
+          "fact": {
+            "n": 8,
+            "passed": 6
+          },
+          "multi": {
+            "n": 4,
+            "passed": 1
+          },
+          "outside": {
+            "n": 4,
+            "passed": 4
+          },
+          "misleading": {
+            "n": 2,
+            "passed": 1
+          },
+          "ambiguous": {
+            "n": 2,
+            "passed": 2
+          }
+        },
+        "denominators": {
+          "recall": 14,
+          "mrr": 14,
+          "accuracy": 20,
+          "faithfulness": 11,
+          "validity": 11,
+          "support": 11,
+          "unsupported_rate": 11,
+          "correct_refusal": 6,
+          "wrong_refusal": 14,
+          "coverage": 20,
+          "tokens": 11,
+          "cost_usd": 0,
+          "human_accuracy": 0
+        }
+      }
+    }
+  },
+  {
+    "run": "1bc5f980",
+    "version": "1.2",
+    "split": "test",
+    "kind": "compare",
+    "cases": 30,
+    "encoder": "bge-small-zh-v1.5@75c43b0/cls-mean-v1",
+    "model": "Qwen2.5-1.5B-Instruct-4bit",
+    "retrieval": {
+      "size": 512,
+      "overlap": 64,
+      "strategy": "hybrid",
+      "top_k": 5,
+      "candidates": 20,
+      "threshold": 0.35,
+      "rerank": false
+    },
+    "requests": 79,
+    "data_hash": "60eff1c827611a70b33436c621e930ec3b87342527410f869da9a9d3008afdee",
+    "code_hash": "8e38b19dc6e8799dab52f2f378496cf864807c00f917a59dffdf5c639f25178b",
+    "arms": {
+      "A": {
+        "metrics": {
+          "recall": null,
+          "mrr": null,
+          "accuracy": 0.333333,
+          "faithfulness": null,
+          "validity": null,
+          "support": null,
+          "unsupported_rate": 0.055556,
+          "correct_refusal": 0.888889,
+          "wrong_refusal": 0.190476,
+          "coverage": 0.6,
+          "p50_ms": 365.91,
+          "p95_ms": 1470.45,
+          "tokens": 100.6,
+          "cost_usd": null,
+          "human_accuracy": null,
+          "n": 30
+        },
+        "groups": {
+          "fact": {
+            "n": 12,
+            "passed": 2
+          },
+          "multi": {
+            "n": 6,
+            "passed": 0
+          },
+          "outside": {
+            "n": 6,
+            "passed": 5
+          },
+          "misleading": {
+            "n": 3,
+            "passed": 0
+          },
+          "ambiguous": {
+            "n": 3,
+            "passed": 3
+          }
+        },
+        "denominators": {
+          "recall": 0,
+          "mrr": 0,
+          "accuracy": 30,
+          "faithfulness": 0,
+          "validity": 0,
+          "support": 0,
+          "unsupported_rate": 18,
+          "correct_refusal": 9,
+          "wrong_refusal": 21,
+          "coverage": 30,
+          "tokens": 30,
+          "cost_usd": 0,
+          "human_accuracy": 0
+        }
+      },
+      "B": {
+        "metrics": {
+          "recall": 0.595238,
+          "mrr": 0.595238,
+          "accuracy": 0.4,
+          "faithfulness": 0,
+          "validity": 1,
+          "support": 0,
+          "unsupported_rate": 1,
+          "correct_refusal": 0.777778,
+          "wrong_refusal": 0.142857,
+          "coverage": 0.666667,
+          "p50_ms": 775.62,
+          "p95_ms": 1627.51,
+          "tokens": 564.133333,
+          "cost_usd": null,
+          "human_accuracy": null,
+          "n": 30
+        },
+        "groups": {
+          "fact": {
+            "n": 12,
+            "passed": 5
+          },
+          "multi": {
+            "n": 6,
+            "passed": 0
+          },
+          "outside": {
+            "n": 6,
+            "passed": 6
+          },
+          "misleading": {
+            "n": 3,
+            "passed": 0
+          },
+          "ambiguous": {
+            "n": 3,
+            "passed": 1
+          }
+        },
+        "denominators": {
+          "recall": 21,
+          "mrr": 21,
+          "accuracy": 30,
+          "faithfulness": 20,
+          "validity": 4,
+          "support": 4,
+          "unsupported_rate": 20,
+          "correct_refusal": 9,
+          "wrong_refusal": 21,
+          "coverage": 30,
+          "tokens": 30,
+          "cost_usd": 0,
+          "human_accuracy": 0
+        }
+      },
+      "C": {
+        "metrics": {
+          "recall": 0.738095,
+          "mrr": 0.686508,
+          "accuracy": 0.6,
+          "faithfulness": 1,
+          "validity": 1,
+          "support": 1,
+          "unsupported_rate": 0.058824,
+          "correct_refusal": 0.888889,
+          "wrong_refusal": 0.238095,
+          "coverage": 0.566667,
+          "p50_ms": 321.22,
+          "p95_ms": 1153.7,
+          "tokens": 430.764706,
+          "cost_usd": null,
+          "human_accuracy": null,
+          "n": 30
+        },
+        "groups": {
+          "fact": {
+            "n": 12,
+            "passed": 7
+          },
+          "multi": {
+            "n": 6,
+            "passed": 1
+          },
+          "outside": {
+            "n": 6,
+            "passed": 6
+          },
+          "misleading": {
+            "n": 3,
+            "passed": 2
+          },
+          "ambiguous": {
+            "n": 3,
+            "passed": 2
+          }
+        },
+        "denominators": {
+          "recall": 21,
+          "mrr": 21,
+          "accuracy": 30,
+          "faithfulness": 17,
+          "validity": 17,
+          "support": 17,
+          "unsupported_rate": 17,
+          "correct_refusal": 9,
+          "wrong_refusal": 21,
+          "coverage": 30,
+          "tokens": 17,
+          "cost_usd": 0,
+          "human_accuracy": 0
+        }
+      }
+    }
+  },
+  {
+    "run": "02823c9e",
+    "version": "1.3",
+    "split": "dev",
+    "kind": "enhanced",
+    "cases": 20,
+    "encoder": "bge-small-zh-v1.5@75c43b0/cls-mean-v1",
+    "model": "Qwen2.5-1.5B-Instruct-4bit",
+    "retrieval": {
+      "size": 512,
+      "overlap": 64,
+      "strategy": "hybrid",
+      "top_k": 5,
+      "candidates": 20,
+      "threshold": 0.35,
+      "rerank": false
+    },
+    "requests": 16,
+    "data_hash": "f305f2e7b2a6f4767ac7dde0fdf9f23083407d65f6406a7508c483c4f63d90c9",
+    "code_hash": "a986260691923b179b11f0d1a997f78e233e376d362ff28cde11bb2e8c341c33",
+    "arms": {
+      "C": {
+        "metrics": {
+          "recall": 0.928571,
+          "mrr": 0.761905,
+          "accuracy": 0.75,
+          "faithfulness": 1,
+          "validity": 1,
+          "support": 1,
+          "unsupported_rate": 0,
+          "correct_refusal": 1,
+          "wrong_refusal": 0.071429,
+          "coverage": 0.65,
+          "p50_ms": 528.39,
+          "p95_ms": 1050.21,
+          "tokens": 424.307692,
+          "cost_usd": null,
+          "human_accuracy": null,
+          "n": 20
+        },
+        "groups": {
+          "fact": {
+            "n": 8,
+            "passed": 7
+          },
+          "multi": {
+            "n": 4,
+            "passed": 1
+          },
+          "outside": {
+            "n": 4,
+            "passed": 4
+          },
+          "misleading": {
+            "n": 2,
+            "passed": 1
+          },
+          "ambiguous": {
+            "n": 2,
+            "passed": 2
+          }
+        },
+        "denominators": {
+          "recall": 14,
+          "mrr": 14,
+          "accuracy": 20,
+          "faithfulness": 13,
+          "validity": 13,
+          "support": 13,
+          "unsupported_rate": 13,
+          "correct_refusal": 6,
+          "wrong_refusal": 14,
+          "coverage": 20,
+          "tokens": 13,
+          "cost_usd": 0,
+          "human_accuracy": 0
+        }
+      }
+    }
+  },
+  {
+    "run": "d859fb7f",
+    "version": "1.3",
+    "split": "dev",
+    "kind": "enhanced",
+    "cases": 20,
+    "encoder": "bge-small-zh-v1.5@75c43b0/cls-mean-v1",
+    "model": "Qwen2.5-1.5B-Instruct-4bit",
+    "retrieval": {
+      "size": 512,
+      "overlap": 64,
+      "strategy": "hybrid",
+      "top_k": 5,
+      "candidates": 20,
+      "threshold": 0.35,
+      "rerank": false
+    },
+    "requests": 16,
+    "data_hash": "7ae0c8c3f2e0f9729a995534687abc6504463527cc41d94dea75df9a3238861e",
+    "code_hash": "a986260691923b179b11f0d1a997f78e233e376d362ff28cde11bb2e8c341c33",
+    "arms": {
+      "C": {
+        "metrics": {
+          "recall": 0.892857,
+          "mrr": 0.797619,
+          "accuracy": 0.75,
+          "faithfulness": 1,
+          "validity": 1,
+          "support": 1,
+          "unsupported_rate": 0,
+          "correct_refusal": 1,
+          "wrong_refusal": 0.071429,
+          "coverage": 0.65,
+          "p50_ms": 435.94,
+          "p95_ms": 1147.44,
+          "tokens": 424.538462,
+          "cost_usd": null,
+          "human_accuracy": null,
+          "n": 20
+        },
+        "groups": {
+          "fact": {
+            "n": 8,
+            "passed": 7
+          },
+          "multi": {
+            "n": 4,
+            "passed": 1
+          },
+          "outside": {
+            "n": 4,
+            "passed": 4
+          },
+          "misleading": {
+            "n": 2,
+            "passed": 1
+          },
+          "ambiguous": {
+            "n": 2,
+            "passed": 2
+          }
+        },
+        "denominators": {
+          "recall": 14,
+          "mrr": 14,
+          "accuracy": 20,
+          "faithfulness": 13,
+          "validity": 13,
+          "support": 13,
+          "unsupported_rate": 13,
+          "correct_refusal": 6,
+          "wrong_refusal": 14,
+          "coverage": 20,
+          "tokens": 13,
+          "cost_usd": 0,
+          "human_accuracy": 0
+        }
+      }
+    }
+  },
+  {
+    "run": "200e46bf",
+    "version": "1.3",
+    "split": "test",
+    "kind": "compare",
+    "cases": 30,
+    "encoder": "bge-small-zh-v1.5@75c43b0/cls-mean-v1",
+    "model": "Qwen2.5-1.5B-Instruct-4bit",
+    "retrieval": {
+      "size": 512,
+      "overlap": 64,
+      "strategy": "hybrid",
+      "top_k": 5,
+      "candidates": 20,
+      "threshold": 0.35,
+      "rerank": false
+    },
+    "requests": 81,
+    "data_hash": "60eff1c827611a70b33436c621e930ec3b87342527410f869da9a9d3008afdee",
+    "code_hash": "a986260691923b179b11f0d1a997f78e233e376d362ff28cde11bb2e8c341c33",
+    "arms": {
+      "A": {
+        "metrics": {
+          "recall": null,
+          "mrr": null,
+          "accuracy": 0.333333,
+          "faithfulness": null,
+          "validity": null,
+          "support": null,
+          "unsupported_rate": 0.055556,
+          "correct_refusal": 0.888889,
+          "wrong_refusal": 0.190476,
+          "coverage": 0.6,
+          "p50_ms": 419.11,
+          "p95_ms": 1602.73,
+          "tokens": 100.6,
+          "cost_usd": null,
+          "human_accuracy": null,
+          "n": 30
+        },
+        "groups": {
+          "fact": {
+            "n": 12,
+            "passed": 2
+          },
+          "multi": {
+            "n": 6,
+            "passed": 0
+          },
+          "outside": {
+            "n": 6,
+            "passed": 5
+          },
+          "misleading": {
+            "n": 3,
+            "passed": 0
+          },
+          "ambiguous": {
+            "n": 3,
+            "passed": 3
+          }
+        },
+        "denominators": {
+          "recall": 0,
+          "mrr": 0,
+          "accuracy": 30,
+          "faithfulness": 0,
+          "validity": 0,
+          "support": 0,
+          "unsupported_rate": 18,
+          "correct_refusal": 9,
+          "wrong_refusal": 21,
+          "coverage": 30,
+          "tokens": 30,
+          "cost_usd": 0,
+          "human_accuracy": 0
+        }
+      },
+      "B": {
+        "metrics": {
+          "recall": 0.595238,
+          "mrr": 0.595238,
+          "accuracy": 0.4,
+          "faithfulness": 0,
+          "validity": 1,
+          "support": 0,
+          "unsupported_rate": 1,
+          "correct_refusal": 0.777778,
+          "wrong_refusal": 0.142857,
+          "coverage": 0.666667,
+          "p50_ms": 797.93,
+          "p95_ms": 1794.59,
+          "tokens": 564.133333,
+          "cost_usd": null,
+          "human_accuracy": null,
+          "n": 30
+        },
+        "groups": {
+          "fact": {
+            "n": 12,
+            "passed": 5
+          },
+          "multi": {
+            "n": 6,
+            "passed": 0
+          },
+          "outside": {
+            "n": 6,
+            "passed": 6
+          },
+          "misleading": {
+            "n": 3,
+            "passed": 0
+          },
+          "ambiguous": {
+            "n": 3,
+            "passed": 1
+          }
+        },
+        "denominators": {
+          "recall": 21,
+          "mrr": 21,
+          "accuracy": 30,
+          "faithfulness": 20,
+          "validity": 4,
+          "support": 4,
+          "unsupported_rate": 20,
+          "correct_refusal": 9,
+          "wrong_refusal": 21,
+          "coverage": 30,
+          "tokens": 30,
+          "cost_usd": 0,
+          "human_accuracy": 0
+        }
+      },
+      "C": {
+        "metrics": {
+          "recall": 0.738095,
+          "mrr": 0.686508,
+          "accuracy": 0.7,
+          "faithfulness": 1,
+          "validity": 1,
+          "support": 1,
+          "unsupported_rate": 0,
+          "correct_refusal": 1,
+          "wrong_refusal": 0.095238,
+          "coverage": 0.633333,
+          "p50_ms": 519.85,
+          "p95_ms": 1178.62,
+          "tokens": 448.052632,
+          "cost_usd": null,
+          "human_accuracy": null,
+          "n": 30
+        },
+        "groups": {
+          "fact": {
+            "n": 12,
+            "passed": 9
+          },
+          "multi": {
+            "n": 6,
+            "passed": 1
+          },
+          "outside": {
+            "n": 6,
+            "passed": 6
+          },
+          "misleading": {
+            "n": 3,
+            "passed": 2
+          },
+          "ambiguous": {
+            "n": 3,
+            "passed": 3
+          }
+        },
+        "denominators": {
+          "recall": 21,
+          "mrr": 21,
+          "accuracy": 30,
+          "faithfulness": 19,
+          "validity": 19,
+          "support": 19,
+          "unsupported_rate": 19,
+          "correct_refusal": 9,
+          "wrong_refusal": 21,
+          "coverage": 30,
+          "tokens": 19,
+          "cost_usd": 0,
+          "human_accuracy": 0
+        }
+      }
+    }
+  },
+  {
+    "run": "7bac3675",
+    "version": "1.3",
+    "split": "test",
+    "kind": "compare",
+    "cases": 30,
+    "encoder": "bge-small-zh-v1.5@75c43b0/cls-mean-v1",
+    "model": "Qwen2.5-1.5B-Instruct-4bit",
+    "retrieval": {
+      "size": 512,
+      "overlap": 64,
+      "strategy": "hybrid",
+      "top_k": 5,
+      "candidates": 20,
+      "threshold": 0.35,
+      "rerank": false
+    },
+    "requests": 82,
+    "data_hash": "6e73376b70e144dab98213a3c45198e6717cb9b1449a55ca546c45bd658138f7",
+    "code_hash": "a986260691923b179b11f0d1a997f78e233e376d362ff28cde11bb2e8c341c33",
+    "arms": {
+      "A": {
+        "metrics": {
+          "recall": null,
+          "mrr": null,
+          "accuracy": 0.5,
+          "faithfulness": null,
+          "validity": null,
+          "support": null,
+          "unsupported_rate": 0.136364,
+          "correct_refusal": 0.666667,
+          "wrong_refusal": 0.095238,
+          "coverage": 0.733333,
+          "p50_ms": 787.42,
+          "p95_ms": 2328.75,
+          "tokens": 129.4,
+          "cost_usd": null,
+          "human_accuracy": null,
+          "n": 30
+        },
+        "groups": {
+          "fact": {
+            "n": 12,
+            "passed": 7
+          },
+          "multi": {
+            "n": 6,
+            "passed": 2
+          },
+          "outside": {
+            "n": 6,
+            "passed": 4
+          },
+          "misleading": {
+            "n": 3,
+            "passed": 0
+          },
+          "ambiguous": {
+            "n": 3,
+            "passed": 2
+          }
+        },
+        "denominators": {
+          "recall": 0,
+          "mrr": 0,
+          "accuracy": 30,
+          "faithfulness": 0,
+          "validity": 0,
+          "support": 0,
+          "unsupported_rate": 22,
+          "correct_refusal": 9,
+          "wrong_refusal": 21,
+          "coverage": 30,
+          "tokens": 30,
+          "cost_usd": 0,
+          "human_accuracy": 0
+        }
+      },
+      "B": {
+        "metrics": {
+          "recall": 0.690476,
+          "mrr": 0.604762,
+          "accuracy": 0.5,
+          "faithfulness": 0.084615,
+          "validity": null,
+          "support": null,
+          "unsupported_rate": 1,
+          "correct_refusal": 0.222222,
+          "wrong_refusal": 0.095238,
+          "coverage": 0.866667,
+          "p50_ms": 1223.05,
+          "p95_ms": 2446.92,
+          "tokens": 717.233333,
+          "cost_usd": null,
+          "human_accuracy": null,
+          "n": 30
+        },
+        "groups": {
+          "fact": {
+            "n": 12,
+            "passed": 10
+          },
+          "multi": {
+            "n": 6,
+            "passed": 3
+          },
+          "outside": {
+            "n": 6,
+            "passed": 2
+          },
+          "misleading": {
+            "n": 3,
+            "passed": 0
+          },
+          "ambiguous": {
+            "n": 3,
+            "passed": 0
+          }
+        },
+        "denominators": {
+          "recall": 21,
+          "mrr": 21,
+          "accuracy": 30,
+          "faithfulness": 26,
+          "validity": 0,
+          "support": 0,
+          "unsupported_rate": 26,
+          "correct_refusal": 9,
+          "wrong_refusal": 21,
+          "coverage": 30,
+          "tokens": 30,
+          "cost_usd": 0,
+          "human_accuracy": 0
+        }
+      },
+      "C": {
+        "metrics": {
+          "recall": 0.833333,
+          "mrr": 0.742063,
+          "accuracy": 0.766667,
+          "faithfulness": 1,
+          "validity": 1,
+          "support": 1,
+          "unsupported_rate": 0,
+          "correct_refusal": 1,
+          "wrong_refusal": 0.142857,
+          "coverage": 0.6,
+          "p50_ms": 389.74,
+          "p95_ms": 1305.11,
+          "tokens": 428.555556,
+          "cost_usd": null,
+          "human_accuracy": null,
+          "n": 30
+        },
+        "groups": {
+          "fact": {
+            "n": 12,
+            "passed": 10
+          },
+          "multi": {
+            "n": 6,
+            "passed": 1
+          },
+          "outside": {
+            "n": 6,
+            "passed": 6
+          },
+          "misleading": {
+            "n": 3,
+            "passed": 3
+          },
+          "ambiguous": {
+            "n": 3,
+            "passed": 3
+          }
+        },
+        "denominators": {
+          "recall": 21,
+          "mrr": 21,
+          "accuracy": 30,
+          "faithfulness": 18,
+          "validity": 18,
+          "support": 18,
+          "unsupported_rate": 18,
+          "correct_refusal": 9,
+          "wrong_refusal": 21,
+          "coverage": 30,
+          "tokens": 18,
+          "cost_usd": 0,
+          "human_accuracy": 0
+        }
+      }
+    }
   }
 ]
