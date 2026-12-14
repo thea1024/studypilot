@@ -1,28 +1,30 @@
-from fastapi import APIRouter, UploadFile, BackgroundTasks, Form, HTTPException, Response
-from sqlalchemy import select, func
 from urllib.parse import quote
+
+from fastapi import APIRouter, BackgroundTasks, Form, HTTPException, Response, UploadFile
+from sqlalchemy import func, select
+
+from app.core.config import MAX_BYTES, cfg
 from app.models.db import (
+    change,
+    chunks,
     courses,
     docs,
+    engine,
     files,
-    turns,
+    get,
+    insert,
+    now,
+    rows,
+    runs,
     stars,
     threads,
     traces,
-    runs,
-    chunks,
-    engine,
-    get,
-    rows,
-    insert,
-    change,
-    now,
+    turns,
 )
-from app.schemas.inputs import Course, Sources
-from app.core.config import cfg, MAX_BYTES
-from app.rag.embedding import identity
-from app.rag.indexing import process, register, lock
 from app.providers.compatible import remote
+from app.rag.embedding import identity
+from app.rag.indexing import lock, process, register
+from app.schemas.inputs import Course, Sources
 
 router = APIRouter()
 
@@ -45,7 +47,7 @@ def home():
             counts(docs).label("documents"),
             counts(turns).label("turns"),
             counts(stars).label("stars"),
-        ).order_by(courses.c.updated_at.desc())
+        ).order_by(courses.c.demo, courses.c.updated_at.desc())
     )
     recent = rows(
         select(turns.c.id, turns.c.course_id, turns.c.thread_id, turns.c.created_at, turns.c.question)

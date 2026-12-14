@@ -1,7 +1,9 @@
-import re, json
+import json
+import re
+
 from app.core.config import ROOT
-from app.providers.compatible import complete, ProviderError
-from app.rag.verification import check_citation, support, INJECTION
+from app.providers.compatible import ProviderError, complete
+from app.rag.verification import INJECTION, check_citation, support
 
 
 def prompt(name):
@@ -26,7 +28,7 @@ def choose(choices, q, trace, model):
             try:
                 ids = json.loads(re.search(r"\{.*\}", reply, re.S)[0])["selected"]
                 if not isinstance(ids, list) or any(
-                    type(x) != int or not 1 <= x <= len(choices) for x in ids
+                    type(x) is not int or not 1 <= x <= len(choices) for x in ids
                 ):
                     raise ValueError
             except (ValueError, TypeError, KeyError):
@@ -35,6 +37,10 @@ def choose(choices, q, trace, model):
                 ids = [1]
         s["output"] = list(dict.fromkeys(ids))[:3]
         picked = [choices[i - 1] for i in s["output"]]
+        # Single-topic answers should not pad a precise quote with weaker passages.
+        if picked and not re.search("和|及|与|对比|比较|分别|同时|、|哪些", q):
+            cutoff = max(item["score"] for item in picked) - 0.20
+            picked = [item for item in picked if item["score"] >= cutoff]
         return [
             x
             for i, x in enumerate(picked)
@@ -53,7 +59,7 @@ def derive(citations, q):
                 expr = f"{exam}/{total} = {100 * exam / total:g}\\%"
                 return [
                     dict(
-                        text=f"根据总成绩的构成，期末考试占比为 $"
+                        text="根据总成绩的构成，期末考试占比为 $"
                         + expr
                         + f"$，平时成绩占比为 {100 * usual / total:g}%。",
                         chunk_ids=[c["chunk_id"]],

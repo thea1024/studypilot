@@ -1,6 +1,6 @@
-from app.core.config import cfg, ROOT
-from app.models.db import flags, courses, rows, insert, select
-from app.rag.indexing import register, process
+from app.core.config import ROOT, cfg
+from app.models.db import courses, flags, insert, rows, select
+from app.rag.indexing import process, register
 
 
 def seed():

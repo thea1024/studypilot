@@ -1,6 +1,7 @@
 from datetime import date
 from typing import Literal
-from pydantic import BaseModel, Field, ConfigDict, model_validator
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class Input(BaseModel):

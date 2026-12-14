@@ -1,7 +1,9 @@
 from contextvars import ContextVar
 from functools import lru_cache
 from urllib.parse import urlparse
+
 import httpx
+
 from app.core.config import cfg
 
 meter = ContextVar("meter", default=None)

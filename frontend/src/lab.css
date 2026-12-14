@@ -1,3 +1,243 @@
-.lab h3+p,.lab .step p{margin-top:7px;font-size:13px}.query{margin:18px 0}.query input{flex:1}.lab select,.lab input{font-size:13px}.history{width:100%}.traceLabel{margin:15px 0;flex-wrap:wrap}.timeline{display:grid;grid-template-columns:265px minmax(0,1fr);overflow:hidden}.timeline>div:first-child{border-right:1px solid var(--line);padding:9px}.stage{width:100%;display:flex;gap:8px;align-items:center;font-size:13px;padding:11px 9px;border-radius:7px}.stage span{display:grid;place-items:center;font-size:11px;width:22px;height:22px;border-radius:50%;background:#e8f7f2;color:#297963}.stage.active,.stage:hover{background:#f2efff;color:var(--primary)}.stage small{margin-left:auto;font-size:11px}.stage svg.lucide{width:14px}.stage.skipped{color:var(--mute)}.stage.skipped span{background:#eeeef5;color:inherit}.stage.error span{background:#ffe9e5;color:#af372e}.step{padding:24px;max-height:620px;overflow:auto}.lab pre{margin-top:9px;background:#f7f7fc;font:12px/1.75 Menlo,monospace;padding:16px;border-radius:9px}.lab code{color:var(--primary);font-size:12px}.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.gridForm{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}.settings,.hit,.evaluation{padding:21px;min-width:0}.settings label{font-size:13px;color:var(--mute)}.settings input[type=number]{display:block;width:100%;margin-top:6px}.hit{margin-top:12px;overflow-wrap:anywhere}.hit .textBtn{margin:9px 0;text-align:left}.hit pre{max-height:200px;overflow:auto;font:13px/1.8 inherit}
-@media(max-width:850px){.timeline,.compare{grid-template-columns:1fr}.timeline>div:first-child{max-height:230px;overflow:auto}.step{border-top:1px solid var(--line)}.settings,.hit,.evaluation,.step{padding:15px}}
-.evaluation{margin-top:20px}.plan{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.plan label{flex:1;font-size:13px;min-width:80px;color:var(--mute)}.plan label:first-child{flex:2.3;min-width:200px}.plan input,.plan select{display:block;width:100%;margin-top:6px;color:#393753}.estimate{margin-top:22px;flex-wrap:wrap}.evaluation p{font-size:13px;line-height:1.8;margin:8px 0}.evaluation progress{width:100%;height:9px;accent-color:var(--primary);margin:15px 0}.evaluation details{padding:12px 0;font-size:13px;border-top:1px solid var(--line);overflow-wrap:anywhere}.evaluation summary{cursor:pointer;color:#545170}.chart{margin:20px 0}.evaluation table{width:100%;text-align:left;font-size:13px;min-width:330px}.tableWrap{overflow:auto}.evaluation th,.evaluation td{padding:9px;border-bottom:1px solid #f0eff6}.evaluation th{background:#f8f7fd}.wrap{flex-wrap:wrap}
+.lab h3 + p,
+.lab .step p {
+  margin-top: 7px;
+  font-size: 13px;
+}
+.query {
+  margin: 18px 0;
+}
+.query input {
+  flex: 1;
+}
+.lab select,
+.lab input {
+  font-size: 13px;
+}
+.history {
+  width: 100%;
+}
+.traceLabel {
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+.timeline {
+  display: grid;
+  grid-template-columns: 265px minmax(0, 1fr);
+  overflow: hidden;
+}
+.timeline > div:first-child {
+  border-right: 1px solid var(--line);
+  padding: 9px;
+}
+.stage {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  padding: 11px 9px;
+  border-radius: 7px;
+}
+.stage span {
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #e8f7f2;
+  color: #297963;
+}
+.stage.active,
+.stage:hover {
+  background: #f2efff;
+  color: var(--primary);
+}
+.stage small {
+  margin-left: auto;
+  font-size: 11px;
+}
+.stage svg.lucide {
+  width: 14px;
+}
+.stage.skipped {
+  color: var(--mute);
+}
+.stage.skipped span {
+  background: #eeeef5;
+  color: inherit;
+}
+.stage.error span {
+  background: #ffe9e5;
+  color: #af372e;
+}
+.step {
+  padding: 24px;
+  max-height: 620px;
+  overflow: auto;
+}
+.lab pre {
+  margin-top: 9px;
+  background: #f7f7fc;
+  font:
+    12px/1.75 Menlo,
+    monospace;
+  padding: 16px;
+  border-radius: 9px;
+}
+.lab code {
+  color: var(--primary);
+  font-size: 12px;
+}
+.compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.gridForm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin-top: 14px;
+}
+.settings,
+.hit,
+.evaluation {
+  padding: 21px;
+  min-width: 0;
+}
+.settings label {
+  font-size: 13px;
+  color: var(--mute);
+}
+.settings input[type='number'] {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+.hit {
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+.hit .textBtn {
+  margin: 9px 0;
+  text-align: left;
+}
+.hit pre {
+  max-height: 200px;
+  overflow: auto;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.8;
+}
+@media (max-width: 850px) {
+  .timeline,
+  .compare {
+    grid-template-columns: 1fr;
+  }
+  .timeline > div:first-child {
+    max-height: 230px;
+    overflow: auto;
+  }
+  .step {
+    border-top: 1px solid var(--line);
+  }
+  .settings,
+  .hit,
+  .evaluation,
+  .step {
+    padding: 15px;
+  }
+}
+.evaluation {
+  margin-top: 20px;
+}
+.plan {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.plan label {
+  flex: 1;
+  font-size: 13px;
+  min-width: 80px;
+  color: var(--mute);
+}
+.plan label:first-child {
+  flex: 2.3;
+  min-width: 200px;
+}
+.plan input,
+.plan select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  color: #393753;
+}
+.estimate {
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+.evaluation p {
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 8px 0;
+}
+.evaluation progress {
+  width: 100%;
+  height: 9px;
+  accent-color: var(--primary);
+  margin: 15px 0;
+}
+.evaluation details {
+  padding: 12px 0;
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.evaluation summary {
+  cursor: pointer;
+  color: #545170;
+}
+.chart {
+  margin: 20px 0;
+}
+.evaluation table {
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+  min-width: 330px;
+}
+.tableWrap {
+  overflow: auto;
+}
+.evaluation th,
+.evaluation td {
+  padding: 9px;
+  border-bottom: 1px solid #f0eff6;
+}
+.evaluation th {
+  background: #f8f7fd;
+}
+.wrap {
+  flex-wrap: wrap;
+}
+
+.evaluation progress {
+  appearance: none;
+  border: 0;
+  background: #eeeefa;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.evaluation progress::-webkit-progress-bar {
+  background: #eeeefa;
+}
+.evaluation progress::-webkit-progress-value {
+  background: #8674da;
+  border-radius: 8px;
+}
+.evaluation progress::-moz-progress-bar {
+  background: #8674da;
+}

@@ -1,6 +1,10 @@
-import re, logging, unicodedata
+import logging
+import re
+import unicodedata
 from functools import lru_cache
+
 import jieba
+
 from app.core.config import CACHE
 
 jieba.setLogLevel(logging.ERROR)

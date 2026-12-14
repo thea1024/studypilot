@@ -1,20 +1,20 @@
-from typing import Literal
 from fastapi import APIRouter, HTTPException
 from sqlalchemy.exc import IntegrityError
+
 from app.models.db import (
-    rows,
+    change,
+    chunks,
+    engine,
     get,
     insert,
-    change,
-    select,
-    engine,
-    threads,
-    turns,
-    traces,
-    stars,
-    uid,
     now,
-    chunks,
+    rows,
+    select,
+    stars,
+    threads,
+    traces,
+    turns,
+    uid,
 )
 from app.rag.pipeline import pipeline
 from app.schemas.inputs import Ask

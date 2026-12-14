@@ -1,6 +1,8 @@
 """Download public weights only. No telemetry or user data sent."""
 
-import hashlib, subprocess, sys
+import hashlib
+import subprocess
+import sys
 from pathlib import Path
 
 models = {

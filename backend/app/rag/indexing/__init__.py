@@ -1,15 +1,17 @@
-from threading import RLock
 import hashlib
 from pathlib import Path
+from threading import RLock
+
+from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
-from fastapi import HTTPException
+
 from app.core.config import MAX_BYTES
-from app.models.db import docs, files, courses, chunks, engine, get, uid, now, change, rows
-from app.rag.parsers import parse
+from app.models.db import change, chunks, courses, docs, engine, files, get, now, rows, uid
+from app.providers.compatible import ProviderError
 from app.rag.chunking import split
 from app.rag.embedding import encode, identity
-from app.providers.compatible import ProviderError
+from app.rag.parsers import parse
 
 lock = RLock()
 PROD = "prod:512:64:v1"

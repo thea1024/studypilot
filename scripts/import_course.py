@@ -1,13 +1,14 @@
 """Import explicitly selected local course materials. Do not use a remote encoder."""
 
 import argparse
-from pathlib import Path
-import json
 import hashlib
-from fastapi import HTTPException
-from app.models.db import courses, docs, select, rows, insert, get, init
-from app.core.config import cfg, ROOT
+import json
+from pathlib import Path
+
+from app.core.config import ROOT, cfg
+from app.models.db import courses, docs, get, init, insert, rows, select
 from app.rag.indexing import process, register
+from fastapi import HTTPException
 
 
 def main():

@@ -1,15 +1,21 @@
-import csv, io, json, hashlib
+import csv
+import hashlib
+import io
+import json
 from typing import Literal
+
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Response
 from pydantic import Field
-from app.core.config import cfg, ROOT
-from app.schemas.inputs import Input, Config
-from app.models.db import rows, select, insert, change, runs, get
+
+from app.core.config import ROOT, cfg
 from app.evaluation.dataset import dataset
+from app.evaluation.metrics import KEYS, aggregate
 from app.evaluation.runner import gate, run, snapshot
-from app.evaluation.metrics import aggregate, KEYS
-from app.rag.embedding import identity
+from app.models.db import change, get, insert, rows, runs, select
 from app.providers.compatible import remote
+from app.rag.compound import decompose
+from app.rag.embedding import identity
+from app.schemas.inputs import Config, Input
 
 router = APIRouter()
 
@@ -39,6 +45,8 @@ def resolve(p):
     )
     count = len(cases)
     upper = (embeds + chats) * count + int(bool(embeds)) + int(bool(chats)) if count else 0
+    extra = sum(bool(decompose(c["question"])) for c in cases) if "C" in arms else 0
+    upper += extra * (int(bool(chats)) + int(bool(embeds)))
     info = dict(
         arms=arms,
         model=model,
@@ -56,6 +64,11 @@ def resolve(p):
         dataset_sha256=hashlib.sha256(json.dumps(cases, sort_keys=True).encode()).hexdigest(),
         prompt=(ROOT / "prompts/grounded.txt").read_text(),
         scorer="rules-v1",
+        pipeline_version="1.2",
+        max_completion_tokens={"A": 200, "B": 200, "C": 72},
+        pipeline_sha256=hashlib.sha256(
+            b"".join(f.read_bytes() for f in sorted((ROOT / "backend/app/rag").rglob("*.py")))
+        ).hexdigest(),
         retrieval=Config(top_k=p.top_k, threshold=p.threshold).model_dump(),
         **p.model_dump(),
     )

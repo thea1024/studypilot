@@ -1,9 +1,10 @@
 """Run an offline development or test benchmark. Refuse external services."""
 
 import argparse
-from app.models.db import courses, rows, select, runs, get, insert
-from app.api.evaluation import Plan, resolve, gate, run
+
+from app.api.evaluation import Plan, gate, resolve, run
 from app.core.config import cfg
+from app.models.db import courses, get, insert, rows, runs, select
 
 
 def main():

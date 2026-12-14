@@ -1,12 +1,13 @@
 """Optional offline Apple Silicon model server. Only one fixed model and endpoint."""
 
-import json, os
-from pathlib import Path
+import json
+import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
 
 os.environ["HF_HUB_OFFLINE"] = "1"
 os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
-from mlx_lm import load, generate
+from mlx_lm import generate, load
 from mlx_lm.sample_utils import make_sampler
 
 name = "Qwen2.5-1.5B-Instruct-4bit"
@@ -58,7 +59,14 @@ class Handler(BaseHTTPRequestHandler):
                     },
                 }
             ).encode()
-        except Exception:
+        except (
+            ValueError,
+            KeyError,
+            TypeError,
+            RuntimeError,
+            IndexError,
+            OverflowError,
+        ):
             self.send_error(400)
             return
         self.send_response(200)

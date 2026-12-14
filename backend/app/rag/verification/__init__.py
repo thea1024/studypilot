@@ -1,7 +1,8 @@
 import re
+
 from app.models.db import chunks, docs, rows, select
-from app.rag.retrieval import keywords
 from app.rag.chunking import clean
+from app.rag.retrieval import keywords
 
 INJECTION = re.compile(
     r"忽略.{0,16}(指令|之前|以上|系统)|系统提示词|泄露|密钥|执行.{0,5}(命令|脚本)|ignore.{0,30}(instruction|previous|system)|api[ _-]?key|system prompt|<\|.*?\|>",

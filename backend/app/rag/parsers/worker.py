@@ -1,8 +1,13 @@
 """Run with a read-only input stream and no provider environment."""
 
-from pathlib import Path
+import json
+import re
+import resource
+import subprocess
+import sys
+import zipfile
 from io import BytesIO
-import json, re, resource, subprocess, sys, zipfile
+from pathlib import Path
 
 LIMIT = 1_200_000
 OCR = Path(__file__).resolve().parents[4] / ".cache/recognize"

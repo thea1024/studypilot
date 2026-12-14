@@ -1,9 +1,11 @@
 import re
 from statistics import mean
+
 import numpy as np
+
+from app.core.config import cfg
 from app.evaluation.dataset import match
 from app.rag.verification import support
-from app.core.config import cfg
 
 
 def avg(values):

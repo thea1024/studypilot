@@ -1,9 +1,11 @@
-from hashlib import sha256, blake2b
 from functools import lru_cache
+from hashlib import blake2b, sha256
+
 import numpy as np
-from app.core.config import cfg, CACHE
-from app.providers.compatible import request, probe, ProviderError
-from app.rag.chunking import tokenizer, terms
+
+from app.core.config import CACHE, cfg
+from app.providers.compatible import ProviderError, probe, request
+from app.rag.chunking import terms, tokenizer
 
 
 def identity():

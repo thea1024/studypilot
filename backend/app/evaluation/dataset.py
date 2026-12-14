@@ -1,7 +1,9 @@
 import json
 from typing import Literal
+
 from pydantic import BaseModel, Field
-from app.core.config import cfg, ROOT
+
+from app.core.config import ROOT, cfg
 from app.models.db import courses, get
 
 

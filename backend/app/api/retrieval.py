@@ -1,6 +1,7 @@
 from fastapi import APIRouter
-from app.schemas.inputs import Search
+
 from app.rag.retrieval import retrieve
+from app.schemas.inputs import Search
 from app.telemetry.trace import Trace
 
 router = APIRouter()
@@ -18,7 +19,7 @@ def search(req: Search):
 
 @router.get("/courses/{cid}/traces")
 def history(cid: str):
-    from app.models.db import traces, turns, rows, select
+    from app.models.db import rows, select, traces, turns
 
     return rows(
         select(traces.c.id, traces.c.created_at, turns.c.question)
@@ -31,6 +32,6 @@ def history(cid: str):
 
 @router.get("/traces/{key}")
 def trace(key: str):
-    from app.models.db import traces, get
+    from app.models.db import get, traces
 
     return get(traces, key)

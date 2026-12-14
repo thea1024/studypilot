@@ -1,21 +1,23 @@
 from datetime import datetime, timezone
 from uuid import uuid4
+
+from fastapi import HTTPException
 from sqlalchemy import (
+    JSON,
+    Column,
+    ForeignKey,
+    Integer,
+    LargeBinary,
+    MetaData,
+    String,
+    Table,
+    UniqueConstraint,
     create_engine,
     event,
-    MetaData,
-    Table,
-    Column,
-    String,
-    LargeBinary,
-    Integer,
-    JSON,
-    ForeignKey,
-    UniqueConstraint,
     select,
     update,
 )
-from fastapi import HTTPException
+
 from app.core.config import cfg
 
 

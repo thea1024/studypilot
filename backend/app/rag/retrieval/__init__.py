@@ -1,12 +1,14 @@
-from time import perf_counter
 import re
+from time import perf_counter
+
 import numpy as np
-from rank_bm25 import BM25Plus
 from fastapi import HTTPException
-from app.models.db import chunks, docs, courses, rows, select, get
-from app.rag.indexing import ensure
+from rank_bm25 import BM25Plus
+
+from app.models.db import chunks, courses, docs, get, rows, select
+from app.rag.chunking import clean, terms
 from app.rag.embedding import encode, identity
-from app.rag.chunking import terms, clean
+from app.rag.indexing import ensure
 
 STOP = set(
     "什么 的 了 呢 是 有 与 和 及 哪些 如何 可以 介绍 解释 请 请问 为何 区别 一个 中 为什么 怎样 哪个 这 在 有什么 我 讲义 分别 课程 课件 中的 多少 什么是 怎么 主要 简述 作用 定义 吗 它 这个 他们 其 具体".split()

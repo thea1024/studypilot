@@ -1,6 +1,7 @@
 from pathlib import Path
 from typing import Literal
-from pydantic import SecretStr, Field
+
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parents[3]

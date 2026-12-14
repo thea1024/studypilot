@@ -1,18 +1,18 @@
 """Single-worker batch evaluation. Evaluation never creates student conversation history."""
 
-from time import perf_counter
-import json, re
+import json
+import re
 from threading import Lock
-from fastapi import HTTPException
-from app.core.config import cfg
-from app.models.db import docs, select, rows, change, runs, get
-from app.providers.compatible import complete, meter, ProviderError
-from app.rag.retrieval import retrieve
+from time import perf_counter
+
+from app.evaluation.metrics import aggregate, score, usage_cost
+from app.models.db import change, docs, get, rows, runs, select
+from app.providers.compatible import ProviderError, complete, meter
 from app.rag.pipeline import pipeline
+from app.rag.retrieval import retrieve
 from app.rag.verification import INJECTION
-from app.evaluation.metrics import score, aggregate, usage_cost
-from app.telemetry.trace import Trace
 from app.schemas.inputs import Config
+from app.telemetry.trace import Trace
 
 gate = Lock()
 
