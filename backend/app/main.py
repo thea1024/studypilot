@@ -49,3 +49,7 @@ app.include_router(library.router, prefix="/api")
 from app.api import retrieval
 
 app.include_router(retrieval.router, prefix="/api")
+
+from app.api import chat
+
+app.include_router(chat.router, prefix="/api")
