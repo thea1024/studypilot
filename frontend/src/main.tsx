@@ -6,6 +6,7 @@ import {Courses,Dashboard,CourseForm,DocumentView,Library} from './library'
 import {Review,Chat} from './chat'
 import './style.css'
 
+const Lab=lazy(()=>import('./lab'))
 const pages=[['home','首页',LayoutDashboard],['courses','课程中心',LibraryBig],['chat','智能问答',MessagesSquare],['review','复习中心',Bookmark],['lab','RAG 实验室',FlaskConical]] as const
 type Confirm={title:string,detail:string,cb:()=>Promise<void>}
 function App(){
@@ -42,7 +43,7 @@ function App(){
  <nav>{pages.slice(0,4).map(([id,label,Icon])=><button key={id} className={'nav '+(id===current||id==='courses'&&current==='course'?'selected':'')} onClick={()=>nav(id)}><Icon/>{label}</button>)}</nav>
  <div className="sideCourses"><div className="spread"><span>我的课程</span><button className="icon" aria-label="新建课程" onClick={()=>edit()}><Plus/></button></div>
  {home.courses.map(v=><button key={v.id} title={v.name} className={'nav '+(current==='course'&&v.id===c?.id?'selected':'')} onClick={()=>nav('course',v.id)}><i className="dot" style={{background:v.cover_color}}/><span className="ellipsis">{v.name}</span></button>)}</div>
- <div className="sideBottom">
+ <div className="sideBottom"><button className={'nav '+(current==='lab'?'selected':'')} onClick={()=>nav('lab')}><FlaskConical/>RAG 实验室</button>
  
  <button className="nav" onClick={()=>open({help:true})}><HelpCircle/>使用帮助</button>
  <button className="profile" onClick={()=>open({help:true})}><span className="avatar">知</span><span>本地学习者<small>{home.external?'已配置外部模型':'本地工作空间'}</small></span><Settings2/></button>
@@ -52,7 +53,7 @@ function App(){
  {c&&<label className="selector"><BookOpen/><span className="ellipsis">{c.name}</span><ChevronDown/><select aria-label="当前课程" value={c.id} onChange={e=>nav(current==='review'?'course':current,e.target.value)}>{home.courses.map(v=><option key={v.id} value={v.id}>{v.name}</option>)}</select></label>}</div></header>
  {home.external&&<div className="warning">已配置外部供应商。问答、上传索引和实验可能发送必要的课程文本，请确认已获授权。</div>}
  <Suspense fallback={<Loading/>}>
- {current==='home'?<Dashboard/>:current==='courses'?<Courses/>:current==='review'?<Review/>:!c?<Courses/>:current==='chat'?<Chat key={c.id}/>:<Library key={c.id}/>}
+ {current==='home'?<Dashboard/>:current==='courses'?<Courses/>:current==='review'?<Review/>:!c?<Courses/>:current==='chat'?<Chat key={c.id}/>:current==='lab'?<Lab key={c.id}/>:<Library key={c.id}/>}
  </Suspense></main>
  </div>
  {dialog&&(dialog.help?<Modal title="工作空间与使用帮助" close={close}><div className="stack"><h3 className="row"><ShieldCheck/>模型与隐私</h3>
