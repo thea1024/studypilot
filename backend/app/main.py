@@ -45,3 +45,7 @@ def invalid(request, exc):
 
 
 app.include_router(library.router, prefix="/api")
+
+from app.api import retrieval
+
+app.include_router(retrieval.router, prefix="/api")
