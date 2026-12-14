@@ -12,6 +12,8 @@ from app.providers.compatible import ProviderError
 @asynccontextmanager
 async def lifespan(app):
     init()
+    from app.services.seed import seed
+    seed()
     yield
 
 
